@@ -4,11 +4,17 @@
 
 [![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=nburns&repository=denon-500-series-home-assistant&category=integration)
 
-Home Assistant integration that controls a Denon AVR-S510BT (and probably the
-other "500 Series Remote" models; it's been reported working on an AVR-X550BT)
-over the receiver's Bluetooth serial port.
+Home Assistant integration that controls Denon receivers from the
+"500 Series Remote" app's lineup over the receiver's Bluetooth serial port.
 It provides a media player plus tuner, Quick Select and sound mode controls.
 The protocol is documented in [PROTOCOL.md](PROTOCOL.md).
+
+Confirmed working:
+
+- AVR-S510BT
+- AVR-X550BT (reported by a user)
+
+Other 500 Series models probably work too.
 
 ## How it works
 

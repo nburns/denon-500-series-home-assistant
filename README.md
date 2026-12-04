@@ -5,7 +5,8 @@
 [![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=nburns&repository=denon-500-series-home-assistant&category=integration)
 
 Home Assistant integration that controls a Denon AVR-S510BT (and probably the
-other "500 Series Remote" models) over the receiver's Bluetooth serial port.
+other "500 Series Remote" models; it's been reported working on an AVR-X550BT)
+over the receiver's Bluetooth serial port.
 It provides a media player plus tuner, Quick Select and sound mode controls.
 The protocol is documented in [PROTOCOL.md](PROTOCOL.md).
 
@@ -56,12 +57,6 @@ Download diagnostics gives the current receiver state for bug reports.
   namespace.
 - A Bluetooth adapter that supports Classic Bluetooth (BR/EDR), within range of
   the receiver. BLE-only adapters won't work.
-- No Bluetooth audio for the receiver on the host. HA OS has no Bluetooth audio
-  service, so there is nothing to do. On a Linux desktop running PipeWire or
-  PulseAudio, the audio service may connect to the receiver as a speaker, and
-  the receiver then switches its input to Bluetooth. The integration only opens
-  the control channel and can't prevent this; see
-  [Bluetooth audio on the host](#bluetooth-audio-on-the-host).
 - On the receiver: Setup → General → BluetoothStandby → On. Without it the
   receiver turns Bluetooth off in standby and can't be woken. The integration
   refuses to power off unless this setting is confirmed on.
@@ -85,6 +80,17 @@ every device the scan sees with its signal strength and pairing state, each
 BlueZ call and its error, and the device's state after pairing.
 
 ### Bluetooth audio on the host
+
+Streaming audio from the host to the receiver over Bluetooth works alongside
+the integration; the control channel and the audio connection don't block each
+other. This has been reported on HA OS with an AVR-X550BT, paired from the
+HA OS console first and then added with **Choose a paired device**.
+
+The catch is that whenever the host's audio service connects to the receiver,
+the receiver switches its input to Bluetooth. On a Linux desktop running
+PipeWire or PulseAudio this can happen on its own, since they connect to
+paired speakers automatically. The integration only opens the control channel
+and can't prevent it.
 
 With PipeWire, a WirePlumber rule (0.5 or newer) keeps it away from the
 receiver. Put it in `~/.config/wireplumber/wireplumber.conf.d/denon.conf` (or
